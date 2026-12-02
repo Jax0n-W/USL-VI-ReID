@@ -384,6 +384,8 @@ def main():
 def main_worker_stage1(args,log_s1_name):
     start_epoch=0
     best_mAP=0
+    best_R1=0
+    best_epoch=0
     stage1_logs_dir = osp.join(args.logs_dir+'/'+log_s1_name)
     start_time = time.monotonic()
     # cudnn.benchmark = True
@@ -704,6 +706,8 @@ def main_worker_stage1(args,log_s1_name):
 def main_worker_stage2(args,log_s1_name,log_s2_name):
     start_epoch=0
     best_mAP=0
+    best_R1=0
+    best_epoch=0
     checkpoint = load_checkpoint(osp.join(args.logs_dir + '/' + log_s1_name, 'model_best.pth.tar'))
     stage2_logs_dir = osp.join(args.logs_dir+'/'+log_s2_name)
     start_time = time.monotonic()
