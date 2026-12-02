@@ -704,6 +704,10 @@ def main_worker_stage2(args,log_s1_name,log_s2_name):
         r2i = {}
         R = []
         bgm = False
+        print('PGM: num_cluster_rgb={} num_cluster_ir={} -> {}'.format(
+            num_cluster_rgb, num_cluster_ir,
+            'matching ON' if num_cluster_rgb >= num_cluster_ir
+            else 'matching SKIPPED (cross loss = 0 this epoch)'))
         if num_cluster_rgb >= num_cluster_ir:
             # clusternorm
             cluster_features_rgb = F.normalize(cluster_features_rgb, dim=1)
