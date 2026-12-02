@@ -374,10 +374,12 @@ def main():
         torch.manual_seed(args.seed)
         cudnn.deterministic = True
         cudnn.benchmark = True
-    log_s1_name = 'sysu_s1'
-    log_s2_name = 'sysu_s2'
-    main_worker_stage1(args,log_s1_name) # Stage 1
-    # main_worker_stage2(args,log_s1_name,log_s2_name) # Stage 2
+    log_s1_name = 'agreidv2_s1_seed{}'.format(args.seed)
+    log_s2_name = 'agreidv2_s2_seed{}'.format(args.seed)
+    if args.stage in ('1', 'all'):
+        main_worker_stage1(args,log_s1_name) # Stage 1
+    if args.stage in ('2', 'all'):
+        main_worker_stage2(args,log_s1_name,log_s2_name) # Stage 2
 
 def main_worker_stage1(args,log_s1_name):
     start_epoch=0
@@ -1109,5 +1111,7 @@ if __name__ == '__main__':
     parser.add_argument('--pooling-type', type=str, default='gem')
     parser.add_argument('--use-hard', action="store_true")
     parser.add_argument('--no-cam',  action="store_true")
+    parser.add_argument('--stage', type=str, default='all', choices=['1', '2', 'all'],
+                        help="'2' requires <logs-dir>/agreidv2_s1_seed<seed>/model_best.pth.tar")
 
     main()
